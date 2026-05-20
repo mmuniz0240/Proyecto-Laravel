@@ -1,0 +1,226 @@
+@import 'bootstrap';
+
+/* --- Payment Plan Cards --- */
+.plan-card {
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px);
+    border-color: #0d6efd !important;
+}
+
+.plan-card.selected {
+    border-color: #0d6efd !important;
+    background-color: rgba(13, 110, 253, 0.1) !important;
+}
+
+.plan-card.selected .selection-indicator {
+    color: #0d6efd !important;
+}
+
+.plan-card.selected .selection-indicator i {
+    font-weight: 900;
+    /* Solid circle/check */
+}
+
+.plan-card.selected .selection-indicator i::before {
+    content: "\f058";
+    /* fa-check-circle */
+}
+
+/* --- Movie List (movie.css) --- */
+.hover-scale {
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.hover-scale:hover,
+.hover-scale:focus {
+    transform: scale(1.2);
+    z-index: 10;
+}
+
+.carousel-img {
+    max-height: 700px;
+    object-fit: cover;
+    transition: filter 0.3s ease;
+}
+
+.movie-card-img {
+    aspect-ratio: 2/3;
+    object-fit: cover;
+}
+
+.carousel-caption {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    top: 50%;
+    transform: translateY(-50%);
+    bottom: auto;
+    left: 10%;
+    text-align: left;
+}
+
+.carousel-caption h5 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.carousel-item:hover .carousel-caption {
+    opacity: 1;
+}
+
+.carousel-item:hover .carousel-img {
+    filter: brightness(0.6);
+}
+
+#movieScroll::-webkit-scrollbar {
+    display: none;
+}
+
+#movieScroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.movie-item {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+}
+
+@media (min-width: 576px) {
+    .movie-item {
+        flex: 0 0 calc((100% - 3rem) / 3);
+    }
+}
+
+@media (min-width: 768px) {
+    .movie-item {
+        flex: 0 0 calc((100% - 4.5rem) / 4);
+    }
+}
+
+@media (min-width: 992px) {
+    .movie-item {
+        flex: 0 0 calc((100% - 6rem) / 5);
+    }
+}
+
+@media (min-width: 1200px) {
+    .movie-item {
+        flex: 0 0 calc((100% - 7.5rem) / 6);
+    }
+}
+
+.scroll-control {
+    width: 5%;
+    background: none;
+}
+
+.scroll-control.prev {
+    left: -5%;
+}
+
+.scroll-control.next {
+    right: -5%;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.movie-item:hover img {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* --- Watch Page (watch.blade.php) --- */
+.watch-page-body {
+    background-color: #000;
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.player-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.player-container iframe,
+.player-container video {
+    width: 100%;
+    height: 100%;
+    border: none;
+    max-height: 100vh;
+}
+
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    transition: background 0.3s;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* --- Dark Pagination --- */
+.pagination {
+    --bs-pagination-bg: transparent;
+    --bs-pagination-border-color: #6c757d;
+    --bs-pagination-color: #fff;
+    --bs-pagination-hover-bg: #212529;
+    --bs-pagination-hover-border-color: #6c757d;
+    --bs-pagination-hover-color: #fff;
+    --bs-pagination-focus-bg: #212529;
+    --bs-pagination-focus-color: #fff;
+    --bs-pagination-active-bg: #0d6efd;
+    --bs-pagination-active-border-color: #0d6efd;
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-disabled-border-color: #495057;
+    --bs-pagination-disabled-color: #6c757d;
+}
+
+.page-link {
+    background-color: var(--bs-pagination-bg);
+    border-color: var(--bs-pagination-border-color);
+    color: var(--bs-pagination-color);
+}
+
+.page-link:hover {
+    background-color: var(--bs-pagination-hover-bg);
+    border-color: var(--bs-pagination-hover-border-color);
+    color: var(--bs-pagination-hover-color);
+}
+
+.page-item.active .page-link {
+    background-color: var(--bs-pagination-active-bg);
+    border-color: var(--bs-pagination-active-border-color);
+}
+
+.page-item.disabled .page-link {
+    background-color: var(--bs-pagination-disabled-bg);
+    border-color: var(--bs-pagination-disabled-border-color);
+    color: var(--bs-pagination-disabled-color);
+}
+
+/* Hide "Showing X to Y of Z results" text in pagination */
+.custom-pagination-container .small.text-muted {
+    display: none !important;
+}

@@ -1,0 +1,38 @@
+.access-input::placeholder {
+    color: #d1d5db;
+}
+.access-logo {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+}
+
+.access-input:focus {
+    outline: none;
+    border-color: white;
+    box-shadow: none;
+    background-color: white !important;
+    color: black !important;
+}
+.login-container {
+    max-width: 600px;
+    width: 100%;
+}
+
+.access-btn:hover {
+    background-color: white;
+    color: black !important;
+}
+.register-container {
+    max-width: 600px;
+    width: 100%;
+}
+
+.form-check-input:checked {
+    border-color: white;
+    background-color: white;
+}
+
+.footer {
+    background-color: black;
+}

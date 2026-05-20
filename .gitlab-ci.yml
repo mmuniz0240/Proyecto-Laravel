@@ -1,0 +1,41 @@
+stages:
+  - deploy
+
+variables:
+  PROJECT_PATH: /var/www/streaming
+
+.deploy_script: &deploy_script
+  - cd $PROJECT_PATH
+  - git fetch origin $CI_COMMIT_BRANCH
+  - git reset --hard origin/$CI_COMMIT_BRANCH
+  - composer install --no-dev --optimize-autoloader --no-interaction
+  - npm install && npm run build
+  - php artisan migrate --force
+  - php artisan config:cache
+  - php artisan route:cache
+  - php artisan view:cache
+
+deploy:test:
+  stage: deploy
+  tags: [test]
+  environment: test
+  script: *deploy_script
+  rules:
+    - if: $CI_COMMIT_BRANCH == "test"
+
+deploy:prod1:
+  stage: deploy
+  tags: [prod1]
+  environment: production-1
+  script: *deploy_script
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+deploy:prod2:
+  stage: deploy
+  tags: [prod2]
+  environment: production-2
+  script: *deploy_script
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  needs: [deploy:prod1]
